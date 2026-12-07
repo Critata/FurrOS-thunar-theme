@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Generate FurrOS icons: FurrOS-coloured folders plus matching file types."""
+import base64
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PLACES = ROOT / "scalable" / "places"
 MIMETYPES = ROOT / "scalable" / "mimetypes"
+ASSETS = ROOT.parent.parent / "assets"
 for d in (PLACES, MIMETYPES):
     d.mkdir(parents=True, exist_ok=True)
 
@@ -164,8 +166,24 @@ PAW = f"""  <g fill="{PAPER}" opacity="0.30">
   </g>
 """
 
-# Smaller, shifted paw so it does not clash with the large folder sticker.
-SMALL_PAW = f'<g transform="translate(13 5) scale(0.7)">{PAW}</g>'
+# Smaller paw watermark on the folder tab, so the centred sticker can use the
+# whole front face without the two elements competing for space.
+SMALL_PAW = f'<g transform="translate(27 6) scale(0.35)">{PAW}</g>'
+
+# Optical centring: a few glyphs have a visual bounding box that is not exactly
+# centred on (0, 0). These small corrections keep them balanced on the sticker.
+GLYPH_OFFSETS = {
+    "note": (-1.5, -1.0),
+    "readme": (-0.45, -0.95),
+    "code": (0, 0.7),
+    "braces": (0, -0.8),
+    "hash": (0, 0.8),
+    "changelog": (0.7, 0),
+    "monitor": (0, -0.5),
+    "printer": (0, -0.5),
+    "star": (0, 0.4),
+    "download": (0, 0.2),
+}
 
 
 def lighten(hex_color: str, amount: float = 0.22) -> str:
@@ -399,7 +417,11 @@ def glyph(kind: str, color: str, badge: bool = False) -> str:
             f'<circle cx="-9" cy="0" r="1.3" fill="{color}"/>'
             f'<circle cx="-9" cy="6" r="1.3" fill="{color}"/>'
         )
-    return "".join(parts)
+    body = "".join(parts)
+    dx, dy = GLYPH_OFFSETS.get(kind, (0, 0))
+    if dx or dy:
+        return f'<g transform="translate({dx} {dy})">{body}</g>'
+    return body
 
 
 def folder_svg(
@@ -422,12 +444,14 @@ def folder_svg(
 """
     elif symbol:
         # A large paper sticker with a coloured top tab: readable even at
-        # 32 px, unlike the small badge used by the original icons.
+        # 32 px, unlike the small badge used by the original icons. The sticker
+        # is centred on the folder front (x=24) so every glyph sits in the
+        # middle of the icon instead of drifting to the left.
         extra = f"""
-  <g transform="translate(19 31)">
+  <g transform="translate(24 31)">
     <rect x="-12" y="-9" width="26" height="22" rx="6" fill="{INK}" opacity="0.35"/>
     <rect x="-13" y="-11" width="26" height="22" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="2.2"/>
-    <g transform="translate(0 1) scale(0.9)">{glyph(symbol, color)}</g>
+    <g transform="scale(0.9)">{glyph(symbol, color)}</g>
   </g>
 """
         paw = SMALL_PAW
@@ -444,9 +468,25 @@ def folder_svg(
 def file_svg(color: str, symbol: str = "lines", label: str | None = None) -> str:
     label_svg = ""
     if label:
+        # Short labels sit in a wider strip and are scaled by length, so even
+        # WEBP/DOCX/JSON stay inside the border. The text is drawn twice: a
+        # dark outline underneath and the paper-coloured face on top.
+        if len(label) <= 2:
+            size = 5.2
+        elif len(label) == 3:
+            size = 4.8
+        else:
+            size = 4.0
+        baseline = 9.1 + 0.36 * size
+        common = (
+            f'x="19" y="{baseline:.2f}" text-anchor="middle" '
+            f'font-family="Nunito, sans-serif" font-size="{size}" '
+            f'font-weight="800"'
+        )
         label_svg = (
-            f'<text x="19" y="11" text-anchor="middle" font-family="Nunito, sans-serif" '
-            f'font-size="5.4" font-weight="800" fill="{PAPER}">{label}</text>'
+            f'  <text {common} fill="{INK}" stroke="{INK}" stroke-width="0.9" '
+            f'stroke-linejoin="round">{label}</text>\n'
+            f'  <text {common} fill="{PAPER}">{label}</text>\n'
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
   <path d="M9 3 H29 L39 13 V43 A2 2 0 0 1 37 45 H9 A2 2 0 0 1 7 43 V5 A2 2 0 0 1 9 3 Z"
@@ -454,9 +494,8 @@ def file_svg(color: str, symbol: str = "lines", label: str | None = None) -> str
   <path d="M9 3 H29 L39 13 V43 A2 2 0 0 1 37 45 H9 A2 2 0 0 1 7 43 V5 A2 2 0 0 1 9 3 Z"
         fill="{PAPER}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M29 3 V13 H39" fill="none" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>
-  <rect x="11" y="6" width="15" height="6" rx="2" fill="{color}" stroke="{INK}" stroke-width="1.5"/>
-{label_svg}
-  <g transform="translate(24 29)">{glyph(symbol, color)}</g>
+  <rect x="10" y="5.8" width="18" height="6.6" rx="2.2" fill="{color}" stroke="{INK}" stroke-width="1.5"/>
+{label_svg}  <g transform="translate(24 29)">{glyph(symbol, color)}</g>
 </svg>
 """
 
@@ -505,7 +544,90 @@ for name, color in ARCHIVES.items():
 (PLACES / "user-trash.svg").write_text(trash_svg(), encoding="utf-8")
 (PLACES / "user-trash-full.svg").write_text(trash_svg(), encoding="utf-8")
 
+
+# Selected icons shown in the README sheet. Keeping this list next to the
+# generator means `python3 generate.py` refreshes both the icon set and the
+# preview image used by the repository.
+PREVIEW_ICONS = [
+    ("places/folder.svg", "folder"),
+    ("places/folder-archives.svg", "archives"),
+    ("places/folder-code.svg", "code"),
+    ("places/folder-documents.svg", "documents"),
+    ("places/folder-download.svg", "download"),
+    ("places/folder-music.svg", "music"),
+    ("places/folder-pictures.svg", "pictures"),
+    ("places/folder-videos.svg", "videos"),
+    ("places/folder-cloud.svg", "cloud"),
+    ("places/folder-recent.svg", "recent"),
+    ("places/folder-games.svg", "games"),
+    ("places/user-home.svg", "home"),
+    ("places/user-trash.svg", "trash"),
+    ("mimetypes/application-zip.svg", "ZIP"),
+    ("mimetypes/application-x-compressed-tar.svg", "TAR"),
+    ("mimetypes/application-x-7z-compressed.svg", "7Z"),
+    ("mimetypes/application-x-rar.svg", "RAR"),
+    ("mimetypes/application-pdf.svg", "PDF"),
+    ("mimetypes/application-msword.svg", "DOC"),
+    ("mimetypes/x-office-spreadsheet.svg", "XLS"),
+    ("mimetypes/x-office-presentation.svg", "PPT"),
+    ("mimetypes/text-markdown.svg", "MD"),
+    ("mimetypes/text-x-python.svg", "PY"),
+    ("mimetypes/application-javascript.svg", "JS"),
+    ("mimetypes/application-x-php.svg", "PHP"),
+    ("mimetypes/text-html.svg", "HTML"),
+    ("mimetypes/application-json.svg", "JSON"),
+    ("mimetypes/application-x-sqlite3.svg", "DB"),
+    ("mimetypes/image-png.svg", "PNG"),
+    ("mimetypes/image-gif.svg", "GIF"),
+    ("mimetypes/image-webp.svg", "WEBP"),
+    ("mimetypes/image-svg+xml.svg", "SVG"),
+    ("mimetypes/audio-mpeg.svg", "MP3"),
+    ("mimetypes/audio-flac.svg", "FLAC"),
+    ("mimetypes/video-mp4.svg", "MP4"),
+    ("mimetypes/video-x-matroska.svg", "MKV"),
+    ("mimetypes/font-ttf.svg", "TTF"),
+    ("mimetypes/application-x-deb.svg", "DEB"),
+    ("mimetypes/application-x-appimage.svg", "APP"),
+    ("mimetypes/application-x-iso9660-image.svg", "ISO"),
+]
+
+
+def write_preview() -> None:
+    cols = 8
+    cell_w, cell_h, icon = 132, 132, 84
+    rows = (len(PREVIEW_ICONS) + cols - 1) // cols
+    width, height = cols * cell_w, rows * cell_h + 54
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
+        f'height="{height}" viewBox="0 0 {width} {height}">',
+        f'<rect width="{width}" height="{height}" fill="#150B11"/>',
+        '<text x="24" y="34" font-family="Nunito, sans-serif" font-size="22" '
+        'font-weight="800" fill="#FFECEC">FurrOS icons — folders, archives '
+        'and file types</text>',
+    ]
+    for index, (relative, label) in enumerate(PREVIEW_ICONS):
+        icon_path = ROOT / "scalable" / relative
+        encoded = base64.b64encode(icon_path.read_bytes()).decode("ascii")
+        x = (index % cols) * cell_w
+        y = 54 + (index // cols) * cell_h
+        out.append(
+            f'<image x="{x + (cell_w - icon) // 2}" y="{y + 10}" '
+            f'width="{icon}" height="{icon}" '
+            f'href="data:image/svg+xml;base64,{encoded}"/>'
+        )
+        out.append(
+            f'<text x="{x + cell_w / 2}" y="{y + 112}" text-anchor="middle" '
+            f'font-family="Nunito, sans-serif" font-size="13" font-weight="700" '
+            f'fill="#C8AAB4">{label}</text>'
+        )
+    out.append("</svg>")
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    (ASSETS / "icon-preview.svg").write_text("\n".join(out), encoding="utf-8")
+
+
+write_preview()
+
 print(
     f"Generated {len(FOLDERS) * 2 + len(FILES) + len(ARCHIVES) + 2} icons "
-    f"({PLACES}, {MIMETYPES})"
+    f"({PLACES}, {MIMETYPES}) and {ASSETS / 'icon-preview.svg'}"
 )

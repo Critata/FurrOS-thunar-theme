@@ -13,7 +13,7 @@ the GTK theme that was active before FurrOS was installed.
 
 ![FurrOS icon preview](assets/icon-preview.svg)
 
-![FurrOS desktop screenshot](assets/screenshot.png)
+![Thunar with the FurrOS theme and icons](assets/screenshot.png)
 
 ## Contents
 
@@ -24,12 +24,13 @@ gtk3/                       GTK3 theme (adw-gtk3-dark/Adwaita + FurrOS overrides
 gtk4/gtk-4.0/gtk.css        GTK4/libadwaita palette for Nautilus and GTK4 apps
 icons/FurrOS-Papirus/       156 SVG icons (folders + file types)
   index.theme               inherits Papirus-Dark, Adwaita and hicolor
-  generate.py               regenerates the icons
+  generate.py               regenerates the icons and the README preview
   scalable/places/
   scalable/mimetypes/
 config/settings.ini.example reference values
 install.sh                  install + backup + Thunar restart
 uninstall.sh                restore the previous GTK theme and icons
+LICENSE                     MIT license (reusable in other projects)
 ```
 
 ## Install
@@ -162,15 +163,28 @@ by `install.sh` are kept.
   inside the chip radius, so hover/active/checked states no longer leave
   double borders or paper-coloured residue outside the corners.
 - Icons are scalable SVG and work at any size. `generate.py` needs only
-  Python 3. Archive file types reuse the normal folder silhouette with a
-  zipper drawn down the front (teeth, slider and pull tab), so `.zip`, `.tar`,
-  `.7z`, `.rar`, `.gz` and similar files read as folders instead of generic
-  documents. Common folders (Documents, Downloads, Videos, Music, Pictures,
-  Code, Games, Cloud, Recent, …) now use a large paper sticker with a drop
-  shadow and a dedicated glyph — a page, a download arrow, a filmstrip, a
-  note, a photo, brackets, a gamepad, etc. — plus a smaller paw watermark so
-  it stays readable at 32 px. File icons also carry short labels
-  (PDF, DOC, XLS, PPT, ODT, ODS, ODP, DOCX, XLSX, PPTX, PNG, JPG, SVG, GIF,
-  WEBP, MP3, FLAC, WAV, OGG, MP4, MKV, WEBM, ISO, DEB, RPM, APK, APP, MD, PHP,
-  RB, LUA, C#, DB, TOR, EPUB) and category glyphs for code, images, audio,
-  video, spreadsheets, presentations, fonts and packages.
+  Python 3 and also refreshes `assets/icon-preview.svg`. Archive file types
+  reuse the normal folder silhouette with a zipper drawn down the front
+  (teeth, slider and pull tab), so `.zip`, `.tar`, `.7z`, `.rar`, `.gz` and
+  similar files read as folders instead of generic documents. Common folders
+  (Documents, Downloads, Videos, Music, Pictures, Code, Games, Cloud,
+  Recent, …) use a large paper sticker centred on the folder front with a
+  dedicated glyph — a page, a download arrow, a filmstrip, a note, a photo,
+  brackets, a gamepad, etc. — and a smaller paw watermark on the folder tab,
+  so the glyph stays centred and readable at 32 px. File icons also carry
+  short labels (PDF, DOC, XLS, PPT, ODT, ODS, ODP, DOCX, XLSX, PPTX, PNG,
+  JPG, SVG, GIF, WEBP, MP3, FLAC, WAV, OGG, MP4, MKV, WEBM, ISO, DEB, RPM,
+  APK, APP, MD, PHP, RB, LUA, C#, DB, TOR, EPUB) and category glyphs for code,
+  images, audio, video, spreadsheets, presentations, fonts and packages. The
+  label size adapts to its length so it stays inside the header strip, and
+  every label is drawn with a dark outline behind the paper-coloured text for
+  contrast on light and dark strips alike.
+
+## License
+
+This project is released under the **MIT License**. See [LICENSE](LICENSE) for
+the full text.
+
+You are free to use, modify, and redistribute the theme, icons, and scripts,
+including in other projects such as FurrOS, as long as the copyright notice and
+permission notice from `LICENSE` are kept.
