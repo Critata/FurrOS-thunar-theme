@@ -5,11 +5,15 @@ design system: dark surfaces, chunky sticker outlines, rounded chips, and
 coordinated file/folder icons. LibreOffice is explicitly excluded so it keeps
 the GTK theme that was active before FurrOS was installed.
 
-No desktop screenshots are included in this repository.
-
 > **Desktop support:** the most complete customization is currently available on
 > KDE Plasma. The theme and icon set also work well on other desktops (GNOME,
 > XFCE, ...), but fewer visual changes will be applied there.
+
+## Preview
+
+![FurrOS icon preview](assets/icon-preview.svg)
+
+![FurrOS desktop screenshot](assets/screenshot.png)
 
 ## Contents
 
