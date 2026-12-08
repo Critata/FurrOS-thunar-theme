@@ -13,18 +13,21 @@ the GTK theme that was active before FurrOS was installed.
 
 ![FurrOS icon preview](assets/icon-preview.svg)
 
+![FurrOS folder preview](assets/folder-preview.svg)
+
 ![Thunar with the FurrOS theme and icons](assets/screenshot.png)
 
 ## Contents
 
 ```
+assets/                      icon previews and the Thunar screenshot
 gtk3/                       GTK3 theme (adw-gtk3-dark/Adwaita + FurrOS overrides)
   gtk-3.0/gtk.css
   index.theme
 gtk4/gtk-4.0/gtk.css        GTK4/libadwaita palette for Nautilus and GTK4 apps
 icons/FurrOS-Papirus/       156 SVG icons (folders + file types)
   index.theme               inherits Papirus-Dark, Adwaita and hicolor
-  generate.py               regenerates the icons and the README preview
+  generate.py               regenerates the icons and the README previews
   scalable/places/
   scalable/mimetypes/
 config/settings.ini.example reference values

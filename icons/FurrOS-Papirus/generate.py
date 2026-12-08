@@ -445,10 +445,10 @@ def folder_svg(
     elif symbol:
         # A large paper sticker with a coloured top tab: readable even at
         # 32 px, unlike the small badge used by the original icons. The sticker
-        # is centred on the folder front (x=24) so every glyph sits in the
-        # middle of the icon instead of drifting to the left.
+        # sits on the right half of the folder front, leaving the folder tab
+        # and the upper-left corner clear, while staying inside the silhouette.
         extra = f"""
-  <g transform="translate(24 31)">
+  <g transform="translate(30 31)">
     <rect x="-12" y="-9" width="26" height="22" rx="6" fill="{INK}" opacity="0.35"/>
     <rect x="-13" y="-11" width="26" height="22" rx="6" fill="{PAPER}" stroke="{INK}" stroke-width="2.2"/>
     <g transform="scale(0.9)">{glyph(symbol, color)}</g>
@@ -592,6 +592,67 @@ PREVIEW_ICONS = [
 ]
 
 
+# Larger folder-only sheet used by the desktop gallery and the README.
+PREVIEW_FOLDERS = [
+    ("folder.svg", "folder"),
+    ("folder-documents.svg", "documents"),
+    ("folder-download.svg", "download"),
+    ("folder-downloads.svg", "downloads"),
+    ("folder-videos.svg", "videos"),
+    ("folder-video.svg", "video"),
+    ("folder-music.svg", "music"),
+    ("folder-pictures.svg", "pictures"),
+    ("folder-photo.svg", "photo"),
+    ("folder-code.svg", "code"),
+    ("folder-games.svg", "games"),
+    ("folder-system.svg", "system"),
+    ("folder-network.svg", "network"),
+    ("folder-print.svg", "print"),
+    ("folder-cloud.svg", "cloud"),
+    ("folder-recent.svg", "recent"),
+    ("folder-temp.svg", "temp"),
+    ("folder-applications.svg", "apps"),
+    ("folder-favorites.svg", "favorites"),
+    ("folder-archives.svg", "archives (zip)"),
+    ("user-home.svg", "home"),
+    ("user-trash.svg", "trash"),
+    ("folder-documents-open.svg", "documents open"),
+    ("folder-videos-open.svg", "videos open"),
+]
+
+
+def write_folder_preview() -> None:
+    cols = 8
+    cell_w, cell_h, icon = 132, 132, 84
+    rows = (len(PREVIEW_FOLDERS) + cols - 1) // cols
+    width, height = cols * cell_w, rows * cell_h + 54
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" '
+        f'height="{height}" viewBox="0 0 {width} {height}">',
+        f'<rect width="{width}" height="{height}" fill="#150B11"/>',
+        '<text x="24" y="34" font-family="Nunito, sans-serif" font-size="22" '
+        'font-weight="800" fill="#FFECEC">FurrOS folders — larger stickers</text>',
+    ]
+    for index, (relative, label) in enumerate(PREVIEW_FOLDERS):
+        icon_path = PLACES / relative
+        encoded = base64.b64encode(icon_path.read_bytes()).decode("ascii")
+        x = (index % cols) * cell_w
+        y = 54 + (index // cols) * cell_h
+        out.append(
+            f'<image x="{x + (cell_w - icon) // 2}" y="{y + 10}" '
+            f'width="{icon}" height="{icon}" '
+            f'href="data:image/svg+xml;base64,{encoded}"/>'
+        )
+        out.append(
+            f'<text x="{x + cell_w / 2}" y="{y + 112}" text-anchor="middle" '
+            f'font-family="Nunito, sans-serif" font-size="13" font-weight="700" '
+            f'fill="#C8AAB4">{label}</text>'
+        )
+    out.append("</svg>")
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    (ASSETS / "folder-preview.svg").write_text("\n".join(out), encoding="utf-8")
+
+
 def write_preview() -> None:
     cols = 8
     cell_w, cell_h, icon = 132, 132, 84
@@ -626,8 +687,10 @@ def write_preview() -> None:
 
 
 write_preview()
+write_folder_preview()
 
 print(
     f"Generated {len(FOLDERS) * 2 + len(FILES) + len(ARCHIVES) + 2} icons "
-    f"({PLACES}, {MIMETYPES}) and {ASSETS / 'icon-preview.svg'}"
+    f"({PLACES}, {MIMETYPES}), {ASSETS / 'icon-preview.svg'} and "
+    f"{ASSETS / 'folder-preview.svg'}"
 )

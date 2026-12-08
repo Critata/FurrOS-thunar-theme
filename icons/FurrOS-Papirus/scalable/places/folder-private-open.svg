@@ -4,7 +4,7 @@
   <path d="M2 21 H46 V39 A3 3 0 0 1 43 42 H5 A3 3 0 0 1 2 39 Z" fill="#964E5A" stroke="#0E080B" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="M6 24 H20 V26 H6 Z" fill="#FFECEC" opacity="0.30"/>
 
-  <g transform="translate(24 31)">
+  <g transform="translate(30 31)">
     <rect x="-12" y="-9" width="26" height="22" rx="6" fill="#0E080B" opacity="0.35"/>
     <rect x="-13" y="-11" width="26" height="22" rx="6" fill="#FFECEC" stroke="#0E080B" stroke-width="2.2"/>
     <g transform="scale(0.9)"><circle cx="0" cy="0" r="4" fill="#FFECEC" stroke="#0E080B" stroke-width="1.5"/><path d="M0 -9 V-5 M0 5 V9 M-9 0 H-5 M5 0 H9 M-6 -6 L-3 -3 M3 3 L6 6 M6 -6 L3 -3 M-3 3 L-6 6" stroke="#0E080B" stroke-width="2" stroke-linecap="round"/></g>
