@@ -11,23 +11,21 @@ the GTK theme that was active before FurrOS was installed.
 
 ## Preview
 
-![FurrOS icon preview](assets/icon-preview.svg)
-
-![FurrOS folder preview](assets/folder-preview.svg)
+![FurrOS icons](assets/icon-preview.svg)
 
 ![Thunar with the FurrOS theme and icons](assets/screenshot.png)
 
 ## Contents
 
 ```
-assets/                      icon previews and the Thunar screenshot
+assets/                      icon preview and the Thunar screenshot
 gtk3/                       GTK3 theme (adw-gtk3-dark/Adwaita + FurrOS overrides)
   gtk-3.0/gtk.css
   index.theme
 gtk4/gtk-4.0/gtk.css        GTK4/libadwaita palette for Nautilus and GTK4 apps
 icons/FurrOS-Papirus/       156 SVG icons (folders + file types)
   index.theme               inherits Papirus-Dark, Adwaita and hicolor
-  generate.py               regenerates the icons and the README previews
+  generate.py               regenerates the icons and the README preview
   scalable/places/
   scalable/mimetypes/
 config/settings.ini.example reference values
@@ -171,10 +169,10 @@ by `install.sh` are kept.
   (teeth, slider and pull tab), so `.zip`, `.tar`, `.7z`, `.rar`, `.gz` and
   similar files read as folders instead of generic documents. Common folders
   (Documents, Downloads, Videos, Music, Pictures, Code, Games, Cloud,
-  Recent, …) use a large paper sticker centred on the folder front with a
+  Recent, …) use a large paper sticker on the left of the folder front with a
   dedicated glyph — a page, a download arrow, a filmstrip, a note, a photo,
-  brackets, a gamepad, etc. — and a smaller paw watermark on the folder tab,
-  so the glyph stays centred and readable at 32 px. File icons also carry
+  brackets, a gamepad, etc. — and the FurrOS paw watermark on the right side,
+  so both stay readable at 32 px. File icons also carry
   short labels (PDF, DOC, XLS, PPT, ODT, ODS, ODP, DOCX, XLSX, PPTX, PNG,
   JPG, SVG, GIF, WEBP, MP3, FLAC, WAV, OGG, MP4, MKV, WEBM, ISO, DEB, RPM,
   APK, APP, MD, PHP, RB, LUA, C#, DB, TOR, EPUB) and category glyphs for code,
