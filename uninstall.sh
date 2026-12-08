@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Rimuove il tema FurrOS e ripristina il tema GTK/icone precedenti.
 set -euo pipefail
 

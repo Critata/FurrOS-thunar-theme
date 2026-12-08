@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
 # Installa il tema FurrOS per Thunar (GTK3/GTK4) nella home dell'utente corrente.
 set -euo pipefail
 

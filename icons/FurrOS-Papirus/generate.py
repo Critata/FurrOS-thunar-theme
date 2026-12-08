@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
 """Generate FurrOS icons: FurrOS-coloured folders plus matching file types."""
 import base64
 from pathlib import Path
@@ -450,13 +451,16 @@ def folder_svg(
     <g transform="scale(0.9)">{glyph(symbol, color)}</g>
   </g>
 """
+    # The paw sits on the folder face. For folders with a symbol sticker it is
+    # drawn first, so the part that reaches the sticker disappears underneath
+    # it instead of overlapping the white paper.
+    layers = f"{paw}{extra}" if symbol else f"{extra}\n{paw}"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
   <path d="{BACK}" transform="translate(3 3)" fill="{INK}" opacity="0.9"/>
   <path d="{BACK}" fill="{PLUM}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="{FRONT}" fill="{color}" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>
   <path d="{HIGHLIGHT}" fill="{PAPER}" opacity="0.30"/>
-{extra}
-{paw}</svg>
+{layers}</svg>
 """
 
 

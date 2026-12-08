@@ -5,6 +5,9 @@ design system: dark surfaces, chunky sticker outlines, rounded chips, and
 coordinated file/folder icons. LibreOffice is explicitly excluded so it keeps
 the GTK theme that was active before FurrOS was installed.
 
+**License:** MIT — everyone can use, modify, and redistribute this theme and its
+icons. See [License](#license).
+
 > **Desktop support:** the most complete customization is currently available on
 > KDE Plasma. The theme and icon set also work well on other desktops (GNOME,
 > XFCE, ...), but fewer visual changes will be applied there.
@@ -186,6 +189,7 @@ by `install.sh` are kept.
 This project is released under the **MIT License**. See [LICENSE](LICENSE) for
 the full text.
 
-You are free to use, modify, and redistribute the theme, icons, and scripts,
-including in other projects such as FurrOS, as long as the copyright notice and
-permission notice from `LICENSE` are kept.
+**Everyone is free to use, modify, and redistribute the theme, icons, and
+scripts**, including in other projects and distributions such as FurrOS. The
+only condition is that the copyright notice and permission notice from
+`LICENSE` stay with substantial copies of the project.
